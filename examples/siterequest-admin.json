@@ -2,7 +2,7 @@
   "title": "Administrator Mode - Start a New Course",
   "description": "Administrator Mode to edit omit account list. The Tool is used to create a new site in Canvas. The \"Start a New Course\" feature is only available if you have the Teacher, Co-Instructor, or Librarian role in at least one Canvas course.",
   "oidc_initiation_url": "http://localhost:8080/lti/login_initiation/lms_siterequest_admin",
-  "target_link_uri": "http://localhost:8080/app/launch",
+  "target_link_uri": "http://localhost:8080/app/admin/hideaccount/launch",
   "extensions": [
     {
       "domain": "localhost",

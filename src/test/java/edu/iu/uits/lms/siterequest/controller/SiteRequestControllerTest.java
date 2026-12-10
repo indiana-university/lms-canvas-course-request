@@ -4,7 +4,7 @@ package edu.iu.uits.lms.siterequest.controller;
  * #%L
  * siterequest
  * %%
- * Copyright (C) 2015 - 2025 Indiana University
+ * Copyright (C) 2015 - 2026 Indiana University
  * %%
  * Redistribution and use in source and binary forms, with or without modification,
  * are permitted provided that the following conditions are met:
@@ -64,11 +64,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.support.ResourceBundleMessageSource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -82,6 +81,7 @@ import java.util.Map;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
 @WebMvcTest(value = SiteRequestController.class, properties = {"oauth.tokenprovider.url=http://foo"})
@@ -174,11 +174,10 @@ public class SiteRequestControllerTest {
 
       OidcAuthenticationToken token = TestUtils.buildToken("userId", LTIConstants.INSTRUCTOR_AUTHORITY, extraAttributesMap, customAttributesMap);
 
-      SecurityContextHolder.getContext().setAuthentication(token);
-
       ResultActions resultActions = mvc.perform(get("/app/createsite")
               .header(HttpHeaders.USER_AGENT, TestUtils.defaultUseragent())
-              .contentType(MediaType.APPLICATION_JSON));
+              .contentType(MediaType.APPLICATION_JSON)
+              .with(authentication(token)));
 
       Assertions.assertEquals(200, resultActions.andReturn().getResponse().getStatus());
       Assertions.assertEquals("siterequest_error", resultActions.andReturn().getModelAndView().getViewName());
@@ -196,11 +195,10 @@ public class SiteRequestControllerTest {
 
       OidcAuthenticationToken token = TestUtils.buildToken("userId", LTIConstants.INSTRUCTOR_AUTHORITY, extraAttributesMap, customAttributesMap);
 
-      SecurityContextHolder.getContext().setAuthentication(token);
-
       ResultActions resultActions = mvc.perform(get("/app/createsite")
               .header(HttpHeaders.USER_AGENT, TestUtils.defaultUseragent())
-              .contentType(MediaType.APPLICATION_JSON));
+              .contentType(MediaType.APPLICATION_JSON)
+              .with(authentication(token)));
 
       Assertions.assertEquals(200, resultActions.andReturn().getResponse().getStatus());
       Assertions.assertEquals("create_site", resultActions.andReturn().getModelAndView().getViewName());
@@ -218,11 +216,10 @@ public class SiteRequestControllerTest {
 
       OidcAuthenticationToken token = TestUtils.buildToken("userId", LTIConstants.INSTRUCTOR_AUTHORITY, extraAttributesMap, customAttributesMap);
 
-      SecurityContextHolder.getContext().setAuthentication(token);
-
       ResultActions resultActions = mvc.perform(get("/app/createsite")
               .header(HttpHeaders.USER_AGENT, TestUtils.defaultUseragent())
-              .contentType(MediaType.APPLICATION_JSON));
+              .contentType(MediaType.APPLICATION_JSON)
+              .with(authentication(token)));
 
       Assertions.assertEquals(200, resultActions.andReturn().getResponse().getStatus());
       Assertions.assertEquals("siterequest_error", resultActions.andReturn().getModelAndView().getViewName());
@@ -244,11 +241,10 @@ public class SiteRequestControllerTest {
 
       OidcAuthenticationToken token = TestUtils.buildToken("userId", LTIConstants.INSTRUCTOR_AUTHORITY, extraAttributesMap, customAttributesMap);
 
-      SecurityContextHolder.getContext().setAuthentication(token);
-
       ResultActions resultActions = mvc.perform(get("/app/createsite")
             .header(HttpHeaders.USER_AGENT, TestUtils.defaultUseragent())
-            .contentType(MediaType.APPLICATION_JSON));
+            .contentType(MediaType.APPLICATION_JSON)
+            .with(authentication(token)));
 
       Assertions.assertEquals(200, resultActions.andReturn().getResponse().getStatus());
 
@@ -271,11 +267,10 @@ public class SiteRequestControllerTest {
 
       OidcAuthenticationToken token = TestUtils.buildToken("userId", LTIConstants.ADMIN_ROLE, extraAttributesMap, customAttributesMap);
 
-      SecurityContextHolder.getContext().setAuthentication(token);
-
       ResultActions resultActions = mvc.perform(get("/app/createsite")
               .header(HttpHeaders.USER_AGENT, TestUtils.defaultUseragent())
-              .contentType(MediaType.APPLICATION_JSON));
+              .contentType(MediaType.APPLICATION_JSON)
+              .with(authentication(token)));
 
       Assertions.assertEquals(200, resultActions.andReturn().getResponse().getStatus());
 
